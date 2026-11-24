@@ -12,5 +12,5 @@ Append one entry per task: what was done, what I learned, open questions.
   - Money in tests is compared as strings (`"0.30"`), not floats.
   - "Concurrent approval" is an integration test because the conflict is resolved by the database's conditional update.
   - Least privilege in IAM: narrow both `Action` and `Resource`.
-- **Process change**: teach mode now adds a short upstream / downstream / neighbors note to each new concept (CLAUDE.md, teach rule 6).
+- **Process change**: every new concept is placed on `docs/system-map.md` (layer, flow, upstream/downstream, failure mode, trade-off) — CLAUDE.md teach rule 6. Sprint review adds a "draw the flow from memory" step.
 - **Open questions / gaps**: generics, type narrowing patterns, writing tests from scratch, IAM policy structure.
