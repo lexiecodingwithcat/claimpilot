@@ -14,3 +14,14 @@ Append one entry per task: what was done, what I learned, open questions.
   - Least privilege in IAM: narrow both `Action` and `Resource`.
 - **Process change**: every new concept is placed on `docs/system-map.md` (layer, flow, upstream/downstream, failure mode, trade-off) — CLAUDE.md teach rule 6. Sprint review adds a "draw the flow from memory" step.
 - **Open questions / gaps**: generics, type narrowing patterns, writing tests from scratch, IAM policy structure.
+
+## 2026-11-24 — S00 task 2: monorepo scaffold
+
+- **Done** (AI-written, for review): pnpm workspace, `tsconfig.base.json` (strict + `noUncheckedIndexedAccess`), ESLint flat config with type-aware rules, Prettier, Vitest projects, `packages/domain` with a placeholder test. `pnpm check` passes.
+- **Decisions to explain**:
+  - TypeScript pinned to 6.x: typescript-eslint does not support TS 7 yet. Revisit when it does.
+  - `moduleResolution: "Bundler"`: Lambdas will be bundled by esbuild and the web app by Vite, so imports need no `.js` extensions.
+  - Workspace packages export `./src/index.ts` directly (no build step between packages).
+  - Markdown is excluded from Prettier to keep hand-written docs untouched.
+- **Verified**: `no-floating-promises` flags an un-awaited call; `noUncheckedIndexedAccess` makes `arr[0]` `T | undefined`.
+- **Open questions**: (fill in after review)

@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+coverage
+dist
+cdk.out
+
+# Hand-written docs: keep author formatting
+*.md

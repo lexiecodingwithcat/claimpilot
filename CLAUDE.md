@@ -110,16 +110,20 @@ docs                     PROJECT_PLAN, skills, domain-rules, adr/, interview/, l
 
 Roles: `EMPLOYEE`, `APPROVER`, `FINANCE`, `PM`, `ADMIN`.
 
-## Commands (fill in during Sprint 0)
+## Commands
 
 ```
-pnpm install
-pnpm dev
-pnpm test
-pnpm lint
-pnpm seed
-pnpm eval
+pnpm install          # install all workspace packages
+pnpm test             # run all tests once (Vitest projects: packages/*, apps/*)
+pnpm test:watch       # watch mode
+pnpm coverage         # tests + v8 coverage report
+pnpm lint             # ESLint with type-aware rules
+pnpm typecheck        # tsc --noEmit in every package
+pnpm format           # Prettier write (Markdown is excluded on purpose)
+pnpm check            # format:check + lint + typecheck + test — same gate CI will run
 ```
+
+Not yet available: `pnpm dev` (Sprint 2), `pnpm seed` (Sprint 2), `pnpm eval` (Sprint 10).
 
 ## Definition of done
 
