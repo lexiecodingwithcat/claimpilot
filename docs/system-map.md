@@ -112,7 +112,7 @@ Structured JSON logs → CloudWatch → metrics (business + technical) → alarm
 | AI | LangGraph state/nodes/edges, interrupt, checkpointer | C | 7, 8 | ⬜ |
 | AI | Guardrails (agent only proposes) | C | 8 | ⬜ |
 | AI | Evals, regression comparison | C F | 10 | ⬜ |
-| Delivery | pnpm monorepo, TS/ESLint/Prettier/Vitest config | E | 0 | ⬜ |
+| Delivery | pnpm monorepo, TS/ESLint/Prettier/Vitest config | E | 0 | 🟡 scaffolded, needs review |
 | Delivery | Unit / integration / e2e tests | E | 1–9 | 🟡 |
 | Delivery | AWS CDK, CloudFormation | E | 5 | ⬜ |
 | Delivery | GitHub Actions, OIDC to AWS | E | 5 | ⬜ |
