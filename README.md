@@ -11,7 +11,7 @@ Personal, clean-room project. All data is synthetic.
 
 ## Getting started
 
-Requires Node 22 (see `.nvmrc`) and pnpm 10 (`corepack enable`).
+Requires Node 24 (see `.nvmrc`) and pnpm 10 (`corepack enable`).
 
 ```bash
 pnpm install

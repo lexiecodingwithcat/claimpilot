@@ -27,4 +27,4 @@ Append one entry per task: what was done, what I learned, open questions.
 - **Review Q&A**:
   - Who emits JS if tsc has `noEmit`? esbuild (Lambda), Vite (web), Vitest (tests). They strip types without checking them, so `pnpm typecheck` is the only real type gate — it must run in CI.
   - Phantom dependency: importing a package you never declared because a dependency happened to install it; breaks when that dependency upgrades or drops it, often first seen in CI or a fresh install. pnpm prevents it by linking only declared deps.
-- **Open questions**: Node 22 vs 24 for Lambda (verify runtime support, decide in ADR-0001).
+- **Decision**: Node 24 (Lambda `nodejs24.x` blocks updates on 2028-07-01; Node 22 blocks on 2027-08-31, inside the job-search window; Node 26 is newer with more compatibility risk and no extra value for this project). To be recorded in ADR-0001.
