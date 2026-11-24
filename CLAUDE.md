@@ -35,6 +35,10 @@ Promote a skill to the next level only after the user demonstrates it; update `d
    concept reminder → pointer to the official doc section → pseudocode → a partial snippet with blanks → full solution **only if the user explicitly says "给答案" after trying**.
 4. Never paste a finished solution for code the user is supposed to write, even if it would be faster.
 5. When reviewing, ask questions first ("what happens if this message is delivered twice?") before naming the fix.
+6. **Upstream / downstream context** (requested by the user): when teaching a concept, add a short "上下游" note (3–6 lines):
+   - **Upstream**: what feeds into it or must exist first (prerequisites, who calls/triggers it, what permissions or data it needs).
+   - **Downstream**: what consumes its output and where it leads next in this project (which later sprint builds on it).
+   - **Neighbors**: the common alternative or adjacent concept an interviewer is likely to compare it with.
 
 ### Delegate mode rules (L2)
 - Follow existing patterns the user wrote; point to them by file name.
