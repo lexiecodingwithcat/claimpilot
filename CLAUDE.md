@@ -35,10 +35,12 @@ Promote a skill to the next level only after the user demonstrates it; update `d
    concept reminder → pointer to the official doc section → pseudocode → a partial snippet with blanks → full solution **only if the user explicitly says "给答案" after trying**.
 4. Never paste a finished solution for code the user is supposed to write, even if it would be faster.
 5. When reviewing, ask questions first ("what happens if this message is delivered twice?") before naming the fix.
-6. **Upstream / downstream context** (requested by the user): when teaching a concept, add a short "上下游" note (3–6 lines):
-   - **Upstream**: what feeds into it or must exist first (prerequisites, who calls/triggers it, what permissions or data it needs).
-   - **Downstream**: what consumes its output and where it leads next in this project (which later sprint builds on it).
-   - **Neighbors**: the common alternative or adjacent concept an interviewer is likely to compare it with.
+6. **System placement** (requested by the user, to build system design thinking): every new concept gets a short "系统位置" note (4–6 lines), anchored to `docs/system-map.md`:
+   - **Layer & flow**: which layer it belongs to and which flow(s) (A–F) it sits on.
+   - **Upstream / downstream on that flow**: what happens right before and after it; what it receives and what it hands off.
+   - **If it fails or is missing**: the failure mode and who or what notices.
+   - **Neighbors / trade-off**: the alternative an interviewer would compare it with.
+   After teaching, update the concept's status in `docs/system-map.md` so blind spots stay visible.
 
 ### Delegate mode rules (L2)
 - Follow existing patterns the user wrote; point to them by file name.
@@ -53,10 +55,11 @@ Promote a skill to the next level only after the user demonstrates it; update `d
 
 ### End-of-sprint ritual (run it when the user says "sprint review" or a sprint's tasks are done)
 1. **Demo check**: walk through acceptance criteria; run tests.
-2. **Socratic review**: ask probing questions **one at a time**, wait for the answer, follow up with "why / what if / what's the trade-off / how would you test it". Do not give the answer first. After the user answers, grade it (strong / partial / gap) and explain gaps briefly.
-3. **Mock interview**: 4–6 questions in mid-size company style — 2 system design deep dives on this sprint's work, 1 coding/debugging question, 1–2 behavioral. Give a model answer only after the user answers.
-4. **STAR extraction**: help the user turn 1–2 things from this sprint into STAR stories in `docs/interview/star-bank.md`, and draft or update one resume bullet with real numbers.
-5. Save the Q&A and gaps to `docs/interview/sprint-NN.md`; update `docs/skills.md`.
+2. **Draw the flow**: the user explains this sprint's flow end to end from memory, using the layers in `docs/system-map.md`, before seeing any diagram. Mark the blind spots found in the map.
+3. **Socratic review**: ask probing questions **one at a time**, wait for the answer, follow up with "why / what if / what's the trade-off / how would you test it". Do not give the answer first. After the user answers, grade it (strong / partial / gap) and explain gaps briefly.
+4. **Mock interview**: 4–6 questions in mid-size company style — 2 system design deep dives on this sprint's work, 1 coding/debugging question, 1–2 behavioral. Give a model answer only after the user answers.
+5. **STAR extraction**: help the user turn 1–2 things from this sprint into STAR stories in `docs/interview/star-bank.md`, and draft or update one resume bullet with real numbers.
+6. Save the Q&A and gaps to `docs/interview/sprint-NN.md`; update `docs/skills.md`.
 
 ## Non-negotiable domain rules
 
