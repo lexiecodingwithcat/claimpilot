@@ -24,4 +24,7 @@ Append one entry per task: what was done, what I learned, open questions.
   - Workspace packages export `./src/index.ts` directly (no build step between packages).
   - Markdown is excluded from Prettier to keep hand-written docs untouched.
 - **Verified**: `no-floating-promises` flags an un-awaited call; `noUncheckedIndexedAccess` makes `arr[0]` `T | undefined`.
-- **Open questions**: (fill in after review)
+- **Review Q&A**:
+  - Who emits JS if tsc has `noEmit`? esbuild (Lambda), Vite (web), Vitest (tests). They strip types without checking them, so `pnpm typecheck` is the only real type gate — it must run in CI.
+  - Phantom dependency: importing a package you never declared because a dependency happened to install it; breaks when that dependency upgrades or drops it, often first seen in CI or a fresh install. pnpm prevents it by linking only declared deps.
+- **Open questions**: Node 22 vs 24 for Lambda (verify runtime support, decide in ADR-0001).
