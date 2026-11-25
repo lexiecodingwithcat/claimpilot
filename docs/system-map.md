@@ -117,5 +117,5 @@ Structured JSON logs → CloudWatch → metrics (business + technical) → alarm
 | Delivery | AWS CDK, CloudFormation | E | 5 | ⬜ |
 | Delivery | GitHub Actions, OIDC to AWS | E | 5 | ⬜ |
 | Operate | Structured logs, metrics, alarms, tracing | F | 10 | ⬜ |
-| Operate | AWS Budgets, cost per claim | F | 0, 10 | ⬜ |
+| Operate | AWS Budgets, cost per claim | F | 0, 10 | 🟡 budget alert set; cost per claim in S10 |
 | Operate | Load testing, "100× scale" design | all | 10 | ⬜ |
