@@ -141,10 +141,10 @@ VOIDED                     reopen ──┘ (→ DRAFT)     VOIDED
 |---|---|---|---|---|
 | submit | DRAFT → SUBMITTED | preparer or claimant | ≥ 1 line; no errors (section 7) | — |
 | approve | SUBMITTED → APPROVED | approver | approver ≠ claimant **and** approver ≠ preparer | **One transaction**: status update + ledger POSTING entries + audit log |
-| reject | SUBMITTED → REJECTED | approver | same as approve; reason required | — |
-| reopen | REJECTED → DRAFT | preparer or claimant | — | — |
+| reject (send back) | SUBMITTED → REJECTED | approver | same as approve; **reason code required** (S6) | — |
+| reopen | REJECTED → DRAFT | preparer or claimant | — | Lines become editable again; resubmission goes through approval again |
 | markPaid | APPROVED → PAID | finance | finance user ≠ claimant | — |
-| void | APPROVED or PAID → VOIDED | finance | reason required | **One transaction**: status update + REVERSAL entries + audit log. Recovering money already paid happens outside the system. |
+| void | APPROVED or PAID → VOIDED | finance | reason required; only when the claim **should not have been paid** (S7) | **One transaction**: status update + REVERSAL entries + audit log. Recovering money already paid happens outside the system. |
 | cancel | DRAFT → VOIDED | preparer or claimant | — | No ledger impact |
 
 | Rule | Detail |
@@ -154,6 +154,9 @@ VOIDED                     reopen ──┘ (→ DRAFT)     VOIDED
 | S3 | Every transition writes an audit log entry: actor (from the verified token), action, from, to, timestamp, reason. |
 | S4 | Lines can be edited only in `DRAFT`. |
 | S5 | The actor always comes from the verified token, never from the request body. |
+| S6 | `REJECTED` means "sent back for correction", the common pattern in expense tools. A reject carries a reason code — `TYPO`, `WRONG_PROJECT`, `MISSING_RECEIPT`, `POLICY`, `PERSONAL` or `OTHER` (free text required for `OTHER`). Reason codes feed the "send-back rate by reason" metric and the AI evals. A claim that should never be paid is cancelled by its preparer after reopening (`REJECTED → DRAFT → VOIDED`). |
+| S7 | Voiding is for claims that should not have been paid at all (duplicate, personal expense). It must **not** be used to fix a wrong project: void + re-create would pay the employee twice. Moving cost between projects is a **cost reallocation** ledger entry — v2. |
+| S8 | Out of scope v1: rejecting or holding individual lines while approving the rest. |
 
 ## 9. Project cost ledger
 
