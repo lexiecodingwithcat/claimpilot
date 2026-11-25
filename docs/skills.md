@@ -8,7 +8,8 @@
 |---|---|---|
 | JavaScript / Node.js | L2 | 工作中一直在用 |
 | Express 路由与中间件 | L2 | |
-| MongoDB / Mongoose 基础 CRUD | L2 | |
+| MongoDB / Mongoose 基础 CRUD | L2 | 2026-11-25 决定改用 PostgreSQL（ADR-0002 待写），本项目不再使用 |
+| SQL / PostgreSQL 基础（建表、JOIN、事务） | L2（自评） | 2026-11-25 自评比 NoSQL 更熟；Sprint 2 写第一个查询时验证 |
 | React 基础（组件、状态、表单） | L2 | |
 | Git 基本操作 | L2 | |
 | TypeScript（类型、泛型、strict 模式） | L0 | 2026-11-24 摸底：理解 `strictNullChecks`、any 的风险；类型收窄、可辨识联合只答对一半；泛型不会。Sprint 1 起在写 domain 时教 |
@@ -17,7 +18,7 @@
 | 自动化测试（Vitest、Supertest、内存数据库） | L0 | 前几个测试我写，之后重复的测试交给 AI。2026-11-24 摸底：在 Jest 里改过别人写的测试，没独立设计过；单元 / 集成的概念清楚 |
 | 金额精度与 Decimal | L0 | 核心逻辑，必须我写 |
 | 状态机与并发控制（乐观锁、条件更新） | L0 | 核心逻辑，必须我写 |
-| MongoDB 事务与幂等 | L0 | 核心逻辑，必须我写 |
+| 数据库事务与幂等 | L0 | 核心逻辑，必须我写。2026-11-25 S0 复盘：概念已通过小测（幂等键粒度、版本号 vs 幂等的分工），还没写过代码 |
 | 流水账与红冲（记账思维） | L0 | 核心逻辑，必须我写 |
 | REST API 设计（错误格式、分页、幂等键） | L1 | |
 | 认证与授权（JWT、RBAC、Cognito） | L0 | |
