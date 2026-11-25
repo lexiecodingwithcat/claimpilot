@@ -96,9 +96,9 @@ Structured JSON logs → CloudWatch → metrics (business + technical) → alarm
 | Domain | Decimal money, rounding points | A D | 1 | ⬜ |
 | Domain | Tax by province & date, FX | A D | 1 | ⬜ |
 | Domain | State machine | D | 1 | ⬜ |
-| Data | MongoDB / Mongoose CRUD | A | 2 | ✅ |
-| Data | Optimistic locking (conditional update + version) | D | 2 | ⬜ |
-| Data | Transactions, idempotency | D | 4 | ⬜ |
+| Data | SQL / PostgreSQL (replaces MongoDB — ADR-0002 pending) | A D | 2 | 🟡 self-reported, verify in S2 |
+| Data | Optimistic locking (conditional update + version) | D | 2 | 🟡 concept passed S0 review quiz |
+| Data | Transactions, idempotency (key granularity, DB unique constraints) | D | 4 | 🟡 concept passed S0 review quiz |
 | Data | Append-only ledger, reversals | D | 4 | ⬜ |
 | Security | Cognito, JWT verification | A | 3 | ⬜ |
 | Security | RBAC, audit log | A D | 3 | ⬜ |
@@ -112,7 +112,8 @@ Structured JSON logs → CloudWatch → metrics (business + technical) → alarm
 | AI | LangGraph state/nodes/edges, interrupt, checkpointer | C | 7, 8 | ⬜ |
 | AI | Guardrails (agent only proposes) | C | 8 | ⬜ |
 | AI | Evals, regression comparison | C F | 10 | ⬜ |
-| Delivery | pnpm monorepo, TS/ESLint/Prettier/Vitest config | E | 0 | 🟡 scaffolded, needs review |
+| Delivery | pnpm monorepo, TS/ESLint/Prettier/Vitest config | E | 0 | 🟡 reviewed; can explain choices |
+| Delivery | Check order and what each check catches; enforcing checks (CI + branch protection) | E | 0, 1 | ⬜ blind spot found in S0 review |
 | Delivery | Unit / integration / e2e tests | E | 1–9 | 🟡 |
 | Delivery | AWS CDK, CloudFormation | E | 5 | ⬜ |
 | Delivery | GitHub Actions, OIDC to AWS | E | 5 | ⬜ |
