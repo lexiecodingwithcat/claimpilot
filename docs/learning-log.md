@@ -48,3 +48,13 @@ Append one entry per task: what was done, what I learned, open questions.
   - Non-goals manage expectations and show judgment; "not in v1" is not "never".
   - Segregation of duties (maker-checker): approver ≠ claimant **and** approver ≠ preparer. Test a rule by imagining the person who could get around it.
   - Cost is recognized at approval, not at payment, so PMs see it immediately.
+
+## 2026-11-25 — S00 tasks 5–6: domain rules and ADR-0001
+
+- **Done** (Claude drafted, I review): `docs/domain-rules.md` (money, tax, FX, per diem, checks, state machine, ledger) and `docs/adr/0001-technology-stack.md`.
+- **Key rules to be able to explain**:
+  - Receipt taxes are checked, not overwritten: expected tax is computed and a difference > 0.02 is a warning.
+  - GST/HST is recoverable (excluded from project cost); PST/QST is part of cost.
+  - FX rate and its date are snapshotted on each line; rates never change history.
+  - Ledger period uses the organization's time zone; idempotency keys make approval retries safe.
+- **Open**: replace the secondary PST source with provincial pages; decide 409 vs 422 error codes in Sprint 2.
