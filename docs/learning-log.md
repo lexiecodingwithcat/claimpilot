@@ -57,4 +57,5 @@ Append one entry per task: what was done, what I learned, open questions.
   - GST/HST is recoverable (excluded from project cost); PST/QST is part of cost.
   - FX rate and its date are snapshotted on each line; rates never change history.
   - Ledger period uses the organization's time zone; idempotency keys make approval retries safe.
+- **Decisions after review**: rejected claims are sent back and reopened (industry pattern) with a required reason code; reason codes measure AI quality. Voiding a paid claim only for "should not have been paid"; wrong-project fixes need a cost reallocation entry (v2), never void + re-create (double payment).
 - **Open**: replace the secondary PST source with provincial pages; decide 409 vs 422 error codes in Sprint 2.
