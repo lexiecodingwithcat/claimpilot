@@ -28,3 +28,12 @@ Append one entry per task: what was done, what I learned, open questions.
   - Who emits JS if tsc has `noEmit`? esbuild (Lambda), Vite (web), Vitest (tests). They strip types without checking them, so `pnpm typecheck` is the only real type gate — it must run in CI.
   - Phantom dependency: importing a package you never declared because a dependency happened to install it; breaks when that dependency upgrades or drops it, often first seen in CI or a fresh install. pnpm prevents it by linking only declared deps.
 - **Decision**: Node 24 (Lambda `nodejs24.x` blocks updates on 2028-07-01; Node 22 blocks on 2027-08-31, inside the job-search window; Node 26 is newer with more compatibility risk and no extra value for this project). To be recorded in ADR-0001.
+
+## 2026-11-25 — S00 task 4: product brief
+
+- **Done**: `docs/product-brief.md` — I drafted sections 1–6; Claude fixed grammar and completed the rest from our discussion; I review it.
+- **Learned**:
+  - Goal vs metric: a metric needs exact start/end points and an aggregate (median), otherwise it can't be measured.
+  - Non-goals manage expectations and show judgment; "not in v1" is not "never".
+  - Segregation of duties (maker-checker): approver ≠ claimant **and** approver ≠ preparer. Test a rule by imagining the person who could get around it.
+  - Cost is recognized at approval, not at payment, so PMs see it immediately.
