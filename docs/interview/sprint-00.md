@@ -51,8 +51,14 @@
 
 **小测验**：5 题中 4 题强。附加题（响应丢失后自动重试）数据层判断正确，但漏了体验问题：用户的操作其实成功了却看到 409 → 需要 API 层幂等（`Idempotency-Key` 返回首次结果）。
 
-### 面试题 3、4
-待完成（金额代码排错；行为面试：项目中途更换数据库）。
+### 面试题 3：金额代码排错 — 部分
+找到：用了 `number` 而不是 Decimal；没检查币种。
+缺：1.005 在二进制里是 1.00499…；舍入位置应为"每行先舍入、合计不再舍入"（M4/M5）；输入应为字符串；**又漏答了"怎么改"**。
+
+> Model answer: "Money is a binary float — 1.005 is 1.00499…, and `toFixed` isn't reliable half-up. It rounds only at the total, but our rule rounds each line and sums the rounded lines. It ignores currency. Fix: decimal strings with currency in; per line Decimal → FX to CAD with the stored rate → round half-up; total = sum of rounded lines; reject unexpected currencies. Tests: 1.005 → 1.01, 0.1 + 0.2 → 0.30, mixed CAD/USD, empty claim."
+
+### 面试题 4：行为面试，改变技术决定 — 部分
+换库理由讲得好（事务一致性、JOIN 报表、熟悉 SQL）。问题：说了"自动审批"（违背"AI 只提议"）；S/T 讲成产品背景且像在讲某家公司；"MongoDB 适合流水账"说反了；Result 太虚。修订版见 `star-bank.md` 故事 1。
 
 ## 5. 缺口清单
 
@@ -60,7 +66,8 @@
 - CI 的作用与分支保护
 - 讲本项目时必须站在"从零设计"的立场，不要代入公司系统
 - 回答"为什么选 X"：需求 → 具体能力 → 承认对方的优点 → 个人因素
-- 面试答题要覆盖题目的每个子问题（尤其"怎么测试"）
+- **面试答题要覆盖题目的每个子问题（两次漏答："怎么测试"、"怎么改"）——答题前先复述有几问**
+- 永远不说"自动审批"：AI 起草和预检，人确认和审批
 - API 层幂等对用户体验的意义
 
 ## 6. 行动项
