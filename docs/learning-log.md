@@ -59,3 +59,18 @@ Append one entry per task: what was done, what I learned, open questions.
   - Ledger period uses the organization's time zone; idempotency keys make approval retries safe.
 - **Decisions after review**: rejected claims are sent back and reopened (industry pattern) with a required reason code; reason codes measure AI quality. Voiding a paid claim only for "should not have been paid"; wrong-project fixes need a cost reallocation entry (v2), never void + re-create (double payment).
 - **Open**: replace the secondary PST source with provincial pages; decide 409 vs 422 error codes in Sprint 2.
+
+## 2026-11-29 — S01 task 1: CI (GitHub Actions)
+
+- **Done** (I wrote it, teach mode): `.github/workflows/ci.yml` runs `pnpm check` on every PR and on pushes to `main`. First runs green in ~23 s end to end.
+- **Learned**:
+  - A workflow is `on` (when) → `jobs` (which machine) → `steps` (`uses:` an action or `run:` a command). The runner starts empty: checkout → pnpm → Node → install → check.
+  - Writing `types:` under `pull_request` **replaces** the defaults (opened, synchronize, reopened) instead of adding to them.
+  - Filter `push` to `main` to avoid running twice per push on a PR branch.
+  - `permissions: contents: read` — least privilege for `GITHUB_TOKEN`; unlisted permissions become `none`.
+  - `timeout-minutes` is a cost guard.
+  - Single source of truth for versions: `.nvmrc` and `packageManager`, never hard-coded in YAML.
+  - Install pnpm before `setup-node` because its pnpm cache needs the `pnpm` binary.
+  - `--frozen-lockfile`: fail instead of silently updating the lockfile, so CI tests exactly what was committed.
+- **Skipped**: the deliberate red run (5c) and the cache timing comparison (5b).
+- **Open**: branch protection needs GitHub Pro or a public repo — until then, "never merge red" is a manual rule.

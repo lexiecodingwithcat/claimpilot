@@ -33,5 +33,5 @@
 | 提示词设计与结构化输出 | L0 | |
 | AI 评估（评估集、指标、回归对比） | L0 | |
 | 可观测性（结构化日志、指标、追踪、告警） | L0 | |
-| CI/CD（GitHub Actions、OIDC） | L0 | |
+| CI/CD（GitHub Actions、OIDC） | GitHub Actions：L1 · OIDC：L0 | 2026-11-29 亲手写了 PR 检查 workflow（触发条件、最小权限、超时、版本取自 `.nvmrc` 和 `packageManager`、依赖缓存、`--frozen-lockfile`），通过追问。OIDC 部署在 Sprint 5 |
 | 系统设计表达（画架构、讲取舍） | L0 | 每个 Sprint 的复盘里练 |
