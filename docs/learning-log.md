@@ -29,6 +29,17 @@ Append one entry per task: what was done, what I learned, open questions.
   - Phantom dependency: importing a package you never declared because a dependency happened to install it; breaks when that dependency upgrades or drops it, often first seen in CI or a fresh install. pnpm prevents it by linking only declared deps.
 - **Decision**: Node 24 (Lambda `nodejs24.x` blocks updates on 2028-07-01; Node 22 blocks on 2027-08-31, inside the job-search window; Node 26 is newer with more compatibility risk and no extra value for this project). To be recorded in ADR-0001.
 
+## 2026-11-25 — S00 task 3: AWS account safety & cost guard
+
+- **Done** (by me, in the console): monthly budget alert (USD 30); MFA enabled on my IAM user; confirmed the IAM user has no access keys.
+- **Learned**:
+  - root vs IAM user vs IAM role; roles have no password, whoever assumes them gets temporary credentials (Lambda, GitHub Actions via OIDC in S5).
+  - Long-lived access keys are the most common leak; this repo must never hold one.
+  - Budgets only alert — they never stop resources. Hourly-billed resources keep costing while idle.
+  - Lambda runtime lifecycle: deprecation (no more patches) → block create → block update (deploys fail).
+- **Account plan**: AWS Free plan, ends around May 2027, USD 160 credits left. Tracked as R1–R3 in `docs/risks.md`.
+- **Deferred until Paid plan upgrade**: IAM billing access, Cost Anomaly Detection.
+
 ## 2026-11-25 — S00 task 4: product brief
 
 - **Done**: `docs/product-brief.md` — I drafted sections 1–6; Claude fixed grammar and completed the rest from our discussion; I review it.
@@ -37,3 +48,14 @@ Append one entry per task: what was done, what I learned, open questions.
   - Non-goals manage expectations and show judgment; "not in v1" is not "never".
   - Segregation of duties (maker-checker): approver ≠ claimant **and** approver ≠ preparer. Test a rule by imagining the person who could get around it.
   - Cost is recognized at approval, not at payment, so PMs see it immediately.
+
+## 2026-11-25 — S00 tasks 5–6: domain rules and ADR-0001
+
+- **Done** (Claude drafted, I review): `docs/domain-rules.md` (money, tax, FX, per diem, checks, state machine, ledger) and `docs/adr/0001-technology-stack.md`.
+- **Key rules to be able to explain**:
+  - Receipt taxes are checked, not overwritten: expected tax is computed and a difference > 0.02 is a warning.
+  - GST/HST is recoverable (excluded from project cost); PST/QST is part of cost.
+  - FX rate and its date are snapshotted on each line; rates never change history.
+  - Ledger period uses the organization's time zone; idempotency keys make approval retries safe.
+- **Decisions after review**: rejected claims are sent back and reopened (industry pattern) with a required reason code; reason codes measure AI quality. Voiding a paid claim only for "should not have been paid"; wrong-project fixes need a cost reallocation entry (v2), never void + re-create (double payment).
+- **Open**: replace the secondary PST source with provincial pages; decide 409 vs 422 error codes in Sprint 2.

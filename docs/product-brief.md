@@ -67,6 +67,7 @@ Baselines are assumptions until measured. AI-side numbers are measured in Sprint
 | Draft acceptance | Share of AI-drafted lines confirmed without edits | n/a | ≥ 80% | Agent eval set |
 | Project match accuracy | Share of lines matched to the correct project and task code | n/a | ≥ 90% | Agent eval set |
 | Pre-check catch rate | Share of seeded errors (duplicates, over cap, receipt/timesheet mismatch) flagged before approval | 0% (no automated checks) | ≥ 90% | Synthetic claims with injected errors |
+| Send-back rate by reason | Share of submitted claims sent back by the approver, split by reason code (typo, wrong project, missing receipt, policy, personal, other) | Typos are the main reason today (assumption) | Typo send-backs near 0; tracked per reason | Reason codes on reject + demo runs |
 | Cost visibility lag | Time from approval to cost appearing in the project report | Weeks (after pay cycle) | < 1 min | Integration test + demo |
 | AI cost per claim | Bedrock + Textract cost per claim | n/a | Tracked and reported | Agent run traces |
 
