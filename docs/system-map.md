@@ -113,10 +113,10 @@ Structured JSON logs → CloudWatch → metrics (business + technical) → alarm
 | AI | Guardrails (agent only proposes) | C | 8 | ⬜ |
 | AI | Evals, regression comparison | C F | 10 | ⬜ |
 | Delivery | pnpm monorepo, TS/ESLint/Prettier/Vitest config | E | 0 | 🟡 reviewed; can explain choices |
-| Delivery | Check order and what each check catches; enforcing checks (CI + branch protection) | E | 0, 1 | ⬜ blind spot found in S0 review |
+| Delivery | Check order and what each check catches; enforcing checks (CI + branch protection) | E | 0, 1 | 🟡 CI runs on every PR; branch protection not available on private free repo |
 | Delivery | Unit / integration / e2e tests | E | 1–9 | 🟡 |
 | Delivery | AWS CDK, CloudFormation | E | 5 | ⬜ |
-| Delivery | GitHub Actions, OIDC to AWS | E | 5 | ⬜ |
+| Delivery | GitHub Actions, OIDC to AWS | E | 1, 5 | 🟡 Actions written in S1; OIDC in S5 |
 | Operate | Structured logs, metrics, alarms, tracing | F | 10 | ⬜ |
 | Operate | AWS Budgets, cost per claim | F | 0, 10 | 🟡 budget alert set; cost per claim in S10 |
 | Operate | Load testing, "100× scale" design | all | 10 | ⬜ |
