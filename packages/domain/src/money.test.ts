@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { roundMoney } from "./money";
+import { roundMoney, sumMoney } from "./money";
 
 describe("Round money function", () => {
   it("rounds half up: 1.005 -> 1.01", () => {
@@ -44,5 +44,36 @@ describe("Round money function", () => {
 
   it("throws on a NaN string", () => {
     expect(() => roundMoney("NaN")).toThrow("Invalid number: NaN");
+  });
+});
+
+describe("Sum money function", () => {
+  it("return 0.00 when the array is empty", () => {
+    const result = sumMoney([]);
+    expect(result).toBe("0.00");
+  });
+  it("sums already-rounded line amounts: 0.34 × 3 → 1.02 (rule M5)", () => {
+    const result = sumMoney(["0.34", "0.34", "0.34"]);
+    expect(result).toBe("1.02");
+  });
+
+  it("pads the total to two decimals: 1.00 + 2.50 + 3 → 6.50", () => {
+    const result = sumMoney(["1.00", "2.50", "3"]);
+    expect(result).toBe("6.50");
+  });
+
+  it("lets a reversal cancel a posting: 1.00 + -1.00 → 0.00", () => {
+    const result = sumMoney(["1.00", "-1.00"]);
+    expect(result).toBe("0.00");
+  });
+
+  it("rejects an amount with more than 2 decimals instead of rounding it", () => {
+    expect(() => sumMoney(["0.355"])).toThrow(
+      "Invalid money amount: 0.355 has more than 2 decimal places",
+    );
+  });
+
+  it("rejects a non-numeric amount", () => {
+    expect(() => sumMoney(["1.00", "abc"])).toThrow("Invalid number: abc");
   });
 });
